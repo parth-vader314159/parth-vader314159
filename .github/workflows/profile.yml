@@ -1,0 +1,38 @@
+name: Update profile
+
+on:
+  schedule:
+    - cron: "23 1 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Draw stats
+        run: node scripts/stats.mjs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          GITHUB_USER: ${{ github.repository_owner }}
+
+      # Pinned to v3.5.0
+      - name: Draw snake
+        uses: Platane/snk/svg-only@d8f6715049803e982ee5ff501b6b9b7d5deeb09b
+        with:
+          github_user_name: ${{ github.repository_owner }}
+          outputs: |
+            generated/snake-dark.svg?color_snake=#FFFFFF&color_dots=#1F1F1F,#5A5A5A,#8A8A8A,#B8B8B8,#E6E6E6
+            generated/snake-light.svg?color_snake=#000000&color_dots=#EBEBEB,#BDBDBD,#8F8F8F,#5F5F5F,#2E2E2E
+
+      - name: Save if anything changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add generated
+          git diff --cached --quiet || (git commit -m "Update stats and snake" && git push)
