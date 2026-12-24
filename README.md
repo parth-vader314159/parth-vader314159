@@ -24,6 +24,9 @@ A DaVinci Resolve plugin that finds a video and puts it straight on your timelin
 **[Photography site](https://parth-vader314159.github.io/)** · FastAPI, PostgreSQL, Three.js<br>
 My portfolio of photos shot on a phone, with an admin panel I built to manage it. [See the code](https://github.com/parth-vader314159/parth-portfolio).
 
+**Eye-Curson** · open-cv · _private for now_<br>
+A mac program based on open-cv that tracks the user's eye and uses that to move the cursor.
+
 ### $ cat stack.txt
 
 <p><picture>
