@@ -1,6 +1,6 @@
 <p><picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg">
-  <img src="assets/header-light.svg" width="100%" alt="Parth Sharma. Mechatronics engineering student at Thapar Institute, Patiala. Building a Mac browser with three engines. Open to software internships.">
+  <img src="assets/header-light.svg" width="100%" alt="Parth Sharma. Mechatronics engineering student at Thapar Institute, Patiala. Open to software internships.">
 </picture></p>
 
 I like building the whole thing, from the first commit to an app you can install. Most of my work is Mac apps and Python tools.
